@@ -1,0 +1,428 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><title>Вектор · Финансовая аналитика</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#152842;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}header,.row,button,.bar,.metric,form{display:flex;align-items:center;gap:12px}header{background:#152842;color:white;padding:8px 24px;font-size:13px;gap:16px}i{flex:1}button,input,textarea,select{font:inherit;color:inherit;background:transparent;border:0;border-radius:8px;padding:10px 14px}button{cursor:pointer;font-weight:500;justify-content:center;text-align:left;transition:.15s}button:hover,.on{background:#e8efff;color:#2056bf}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}:focus-visible{outline:2px solid #477bed;outline-offset:2px}header button{padding:6px 8px}header .on,header button:hover{background:#324661;color:white}header{flex-wrap:wrap}header span{color:#d2deef}svg{width:20px;height:20px;flex:none}main{display:grid;grid-template-columns:252px minmax(0,1fr);max-width:1440px;margin:auto;min-height:calc(100vh - 50px)}aside{background:#f5f7fb;padding:28px 16px;border-right:1px solid #e4e9f1}aside button{width:100%;justify-content:start;margin-bottom:4px;font-size:14px}aside small{display:block;margin:32px 14px 12px}.brand{margin:0 12px 32px;font-size:19px;letter-spacing:-.5px}.logo{background:#255de0;color:white;border-radius:12px;padding:8px;display:inline-flex}.logo svg{width:24px;height:24px}.blue{background:#245de0;color:white}.blue:hover{background:#184cc4;color:white}section{width:92%;max-width:940px;margin:32px auto 64px;min-width:0}.home{max-width:780px;margin-top:clamp(48px,10vh,120px)}h1,h2,h3,p{margin:0 0 12px}h1{font-size:30px;letter-spacing:-1px}h2{font-size:24px;line-height:1.28;letter-spacing:-.55px;margin-top:12px}h3{font-size:16px}small,.muted,label{font-size:13px;color:#586b85}small{font-weight:600}.home h1{font-size:34px;margin:12px 0 24px}.home>button{width:100%;justify-content:start;border-bottom:1px solid #e5eaf2;border-radius:0;padding:16px 8px}.home>button svg,.link,.ref,.accent{color:#215ace}form{border:1px solid #becdeb;border-radius:16px;padding:12px;box-shadow:0 4px 16px #163c850c;margin:20px 0;align-items:end}form:focus-within{border-color:#386dea}textarea{resize:none;flex:1;padding:8px;outline:none!important}form button{padding:12px}.warn{display:flex;align-items:center;gap:10px;font-size:13px;background:#fff7e6;color:#80520d;border-radius:8px;padding:12px;margin:16px 0}.home .warn{margin-top:28px}.outline,input,select{border:1px solid #d5deeb}.metric{margin:20px 0;border-block:1px solid #e1e7ef;padding:20px 0}.metric button{display:block;flex:1;border-radius:0;padding:0 16px;border-left:1px solid #e1e7ef}.metric button:first-child{border:0;padding-left:0}.metric b{display:block;font-size:26px;letter-spacing:-.6px}.metric button:last-child{color:#225bd3}.ref{display:inline-flex;padding:2px 6px;background:#edf3ff;font-size:12px;vertical-align:middle}.chart{padding:16px 0}.bar{width:100%;padding:6px 8px;font-size:14px}.bar span{width:132px}.bar b{width:120px;text-align:right}.tracks{flex:1;display:grid;gap:3px}.tracks div{height:9px;border-radius:3px;background:#3065dd}.tracks div:first-child:not(:last-child){background:#b3c9f8}.seg{display:flex;background:#f0f3f9;padding:4px;border-radius:10px}.seg button{font-size:13px;padding:6px 12px}.seg .on{background:white;box-shadow:0 1px 4px #11224419}details{border-block:1px solid #e2e8f1;padding:16px 0;margin:16px 0}summary{cursor:pointer;font-weight:600}details p{margin:10px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0}td,th{padding:12px 6px;text-align:right;border-bottom:1px solid #e1e7ef}th{background:#f4f7fb;font-weight:500}td:first-child,th:first-child{text-align:left}tr:hover{background:#f5f8ff}.wrap{flex-wrap:wrap}.link{font-size:14px;padding:8px 12px;background:#f0f5ff}.box{padding:16px;background:#f5f8fd;border-radius:12px;margin:16px 0}.box p:last-child{margin:0}dialog{border:none;border-radius:16px;width:500px;padding:28px;color:inherit;opacity:0;transition:opacity .16s,display .16s allow-discrete,overlay .16s allow-discrete}dialog[open]{opacity:1}@starting-style{dialog[open]{opacity:0}}dialog::backdrop{background:#10223f55}dialog input{width:100%;margin-bottom:16px}#panel{margin:0 0 0 auto;width:min(880px,85vw);height:100%;max-height:100%;border-radius:0}#toast{position:fixed;bottom:20px;left:12px;max-width:244px;font-size:13px;background:#142946;color:white;border-radius:12px;padding:12px 20px;z-index:3}#toast:empty{display:none}.doc{max-width:960px;margin:36px auto}.doc h3{margin-top:20px}.cut{overflow-wrap:anywhere;white-space:normal;max-width:100%}h2,h3,p,td{overflow-wrap:anywhere}.network button{flex:1;display:block;text-align:center;padding:24px}.network small{display:block}.report{padding:4px;color:#2056bf;max-width:280px}.report span{overflow-wrap:anywhere}.dot{display:inline-block;width:10px;height:10px;background:#3065dd;border-radius:3px;margin-right:6px}
+@media(max-width:1200px){header{gap:6px;padding:8px;font-size:12px}main{grid-template-columns:210px minmax(0,1fr)}section{width:95%}.metric button{padding:0 8px}.metric b{font-size:22px}.home>button{font-size:14px}aside{padding:24px 8px}}
+@page{size:A4;margin:13mm}@media print{header,aside,form,dialog,#toast,.hide,.ref,.link,.seg{display:none!important}main,section,.doc{display:block;width:100%;margin:0}body,.doc{font-size:11pt}details,table,.chart{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+body{color:#172b4d;background:#f6f8fc;--rail:232px;--drawer:420px}
+main{grid-template-columns:var(--rail) minmax(0,1fr);background:white}
+header{background:#12243f;font-size:12px;padding:6px 24px}
+aside{background:#f6f8fc;position:sticky;top:0;max-height:100vh;overflow:auto;align-self:start;min-height:calc(100vh - 42px);padding:24px 12px}
+.brand{font-size:21px;letter-spacing:-.7px}.brand .muted{font-size:12px;letter-spacing:0}
+.logo{background:#2859da;border-radius:11px}
+aside>button:first-of-type{background:#2457d7;color:white;margin-bottom:10px}
+aside>button:first-of-type:hover{background:#183da1}
+aside small{border-top:1px solid #dfe5ef;padding-top:22px;font-size:12px}
+aside button{gap:10px;padding:10px 12px}aside small~button{font-size:13px;color:#425875}
+aside small~button.on{color:#2056bf}
+section{margin:28px auto 48px;max-width:976px}
+.home{margin-top:clamp(36px,8vh,92px);max-width:800px}
+.home .accent{justify-content:center;letter-spacing:.25px;font-size:14px}
+.home h1{text-align:center;font-size:34px;letter-spacing:-1.3px;margin:12px 0 24px}
+.home form{box-shadow:0 6px 24px #1439820c;border-color:#c3d1ea;margin-bottom:32px}
+.home textarea{font-size:17px}
+.home>button{padding:14px 10px;gap:14px;border-radius:8px;font-size:15px}
+.home>button svg:first-child{width:34px;height:34px;padding:7px;background:#eef3ff;border-radius:9px}
+.home>button svg:last-child{color:#8093b3;width:16px}
+.home>small{display:block;margin:0 0 6px 10px}
+.quality{margin:12px 0 18px;border:0;padding:0}
+.quality summary{display:flex;align-items:center;gap:8px;width:fit-content;color:#865609;font-size:13px;font-weight:500;background:#fff6e2;padding:6px 12px;border-radius:8px}
+.quality summary:after{content:'';width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);margin:0 3px 0 6px;transition:transform .15s}.quality[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.quality summary:before{content:'';background:#cc860e;width:7px;height:7px;border-radius:50%}
+.quality .warn{margin:6px 0}.home .quality{margin:22px 10px}
+.question{margin:6px 0 8px;color:#486080;font-size:15px;line-height:1.45}
+.lead{font-size:26px;margin:8px 0 12px;letter-spacing:-.8px}
+.lead strong{margin-inline:10px;white-space:nowrap;font-size:36px;color:#2056c6;letter-spacing:-1.25px}
+.metric{margin:18px 0 14px;padding:16px 0}
+.metric b{font-size:27px}.metric label{cursor:pointer}
+.metric button:hover{border-radius:8px}
+.bar{padding:5px 8px;position:relative}
+.bar:focus-visible:after,.bar:hover:after{content:attr(aria-label);position:absolute;bottom:94%;left:18%;background:#162945;color:white;border-radius:6px;font-size:12px;padding:7px 12px;z-index:2;pointer-events:none}
+.bar:not([aria-label]):hover:after,.bar:not([aria-label]):focus-visible:after{content:attr(title)}
+.tracks div{border-radius:2px}.tracks{gap:2px}
+.chart{padding:14px 0}.bar span{width:124px}.bar b{width:72px}
+.chart .tracks{background:repeating-linear-gradient(90deg,#e4e9f2 0 1px,transparent 1px 25%)}
+.chartbox{border:1px solid #e1e7f0;padding:20px 24px 4px;border-radius:14px;margin:16px 0}
+.chartbox details{border-bottom:0;margin:0}.chartbox details h3{margin-top:16px}
+.chartbox .muted{font-size:12px}
+.network{gap:0;padding:24px 0}.network button{padding:16px 8px;min-height:96px}.network b{background:#eaf1ff;color:#184ebf;border-radius:12px;padding:20px 14px;text-align:center}.network i{max-width:80px;border-top:2px solid #3065dd}.network i:last-of-type{border-top:2px dashed #7b8ea9}
+.ring{position:relative;width:140px;height:140px;flex-shrink:0}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-content:center;font-size:28px;text-align:center}
+.shares{flex:1}.shares button{display:flex;width:100%;justify-content:start;padding:12px}
+.shares button:hover{background:#eef3ff}.shares button:last-child .dot{background:#91b5fc}
+section:not(.home) form{background:white;position:relative;z-index:1;box-shadow:0 4px 20px #112f6415}
+main[data-page=library],main[data-page=report]{background:#f6f8fc}
+main[data-page=library] section,main[data-page=report] section{background:white;border:1px solid #e2e8f2;border-radius:16px;padding:28px;align-self:start;max-width:1112px}
+#list td{padding:16px 8px}#list th{padding:12px 8px;color:#5a6e8b}
+.pill{display:inline-block;background:#edf3ff;color:#2256bf;border-radius:6px;font-size:12px;padding:3px 8px}
+.pill.std{background:#edf1f7;color:#526682}
+#panel{position:fixed;inset:0 0 0 auto;z-index:4;width:var(--drawer);border-left:1px solid #dbe3f0;padding:0 22px 28px;background:white;box-shadow:-5px 0 18px #12274e08}
+#panel>.row:first-child{position:sticky;top:0;background:white;z-index:1;padding:12px 0;border-bottom:1px solid #e0e6f0}
+#panel h2{font-size:21px;margin-top:22px}#panel .box{font-size:15px;background:#eff5ff;color:#184285}
+#panel td,#panel th{padding:9px 5px}#panel td:first-child{width:45%}
+#panel select{width:100%;margin-top:10px}
+body:has(#panel[open]) main{margin-right:var(--drawer);max-width:1440px}
+body:has(#panel[open]) header{margin-right:var(--drawer)}
+body:has(#panel[open]) .metric{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+body:has(#panel[open]) .metric button{border:0;padding:0}
+body:has(#panel[open]) .metric b{font-size:22px}
+body:has(#panel[open]) .chartbox{padding:14px 12px 4px}
+body:has(#panel[open]) .row,body:has(#panel[open]) .seg{flex-wrap:wrap}
+body:has(#panel[open]) .network{flex-wrap:nowrap}
+body:has(#panel[open]) .lead strong{font-size:29px}
+@media(max-width:1300px){body{--rail:200px;--drawer:376px}.metric b{font-size:23px}#list td{padding:10px 4px}body:has(#panel[open]) aside{display:none}body:has(#panel[open]) main{grid-template-columns:100%}}
+@media(max-width:1100px){body{--rail:178px}.home{width:90%}.home h1{font-size:28px}main[data-page] section:not(.home){padding:12px}.metric b{font-size:20px}.brand{gap:6px;margin-left:4px}}
+@media print{body,main,section{background:white!important}body:has(#panel[open]) main{margin:0}main[data-page] section{border:none!important;padding:0!important}.quality summary{display:none}.quality .warn{display:flex}aside{display:none}section{margin:0}.chartbox,.metric{break-inside:avoid}.lead strong{font-size:26px}.lead{font-size:20px}.metric b{font-size:19px}.chartbox{padding:10px}.bar{padding:3px}.question{margin:6px 0}.chartbox table{margin:6px 0}.chartbox td{padding:5px}#panel{display:none!important}}
+@media print{body:has(.doc[hidden]) main{display:block!important;width:100%!important;max-width:none!important}main[data-page] section{width:100%!important;max-width:none!important}details:not([open]):not(.quality){display:none}.quality summary{display:block;color:#73460d}.quality[open] summary{display:none}.chartbox{margin:8px 0}.chart{padding:6px 0}.seg{display:none!important}.quality{margin:8px 0}main[data-page=report] section>br{display:none}.metric{margin:10px 0;padding:10px 0}}
+@media screen{.doc{padding:30px;background:white;border-radius:16px}.quality{font-size:13px}.ref{white-space:nowrap}body:has(#panel[open]) .lead{font-size:23px}#panel .row{flex-wrap:nowrap}}
+
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background:white url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3%205.5%208%2010.5%2013%205.5%22%20stroke%3D%22%23526683%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") no-repeat right 14px center / 16px 16px;cursor:pointer}
+summary{display:flex;align-items:center;gap:8px;list-style:none}summary::-webkit-details-marker{display:none}
+summary:after,.quality summary:after{content:'';flex:0 0 16px;width:16px;height:16px;border:0;transform:none;margin:0 0 0 auto;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3%205.5%208%2010.5%2013%205.5%22%20stroke%3D%22%23526683%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/16px 16px no-repeat;transition:transform .15s}
+.quality summary:after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20d%3D%22M3%205.5%208%2010.5%2013%205.5%22%20stroke%3D%22%23865609%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+details[open]>summary:after,.quality[open] summary:after{transform:rotate(180deg)}
+button svg{flex-shrink:0;aspect-ratio:1/1}
+@media print{.quality summary:after{display:none}}
+
+.ref{display:inline-flex;vertical-align:middle;align-items:center;gap:5px;font:500 12px/16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:normal;color:#214fb8;background:#eff5ff;border:1px solid #d5e3fc;padding:3px 7px;border-radius:7px;margin:2px 1px;white-space:nowrap}
+.ref svg{width:15px;height:15px;flex:none}
+.ref:hover,.ref:focus-visible{background:#dce9ff;border-color:#95b5ef}
+.ref[aria-expanded=true]{background:#2457c7;color:white;border-color:#2457c7}
+.lead .ref{margin-left:6px}
+
+summary::marker{content:""}
+details:not(.quality)>summary:after{order:-1;margin:0;transform:rotate(-90deg);opacity:.85}
+details:not(.quality)[open]>summary:after{transform:rotate(0)}
+#modal label{display:block;font-size:14px;font-weight:500;color:#405572;margin:18px 0}
+#modal label input{display:block;margin:10px 0 0;font-size:15px;font-weight:400;color:#172b4d}
+#modal input:focus-visible{outline:2px solid #477bed;outline-offset:1px}
+.debt,.lead strong.debt{color:#bd3845;font-weight:600}
+#toast{inset:16px 24px auto auto;transform:none;max-width:395px;display:flex;align-items:center;gap:12px;padding:14px 12px 14px 16px;border:1px solid #dfe6ef;background:#fff;color:#172b4d;font-size:14px;box-shadow:0 6px 26px #1629441c,0 1px 4px #16294409;z-index:10}
+#toast:empty{display:none}
+#toast .ok{display:grid;place-items:center;flex:none;width:32px;height:32px;background:#e4f7ef;border-radius:50%;color:#117555}
+#toast div{min-width:0}#toast small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400;max-width:185px}
+#toast button{padding:6px;flex:none;font-size:13px;color:#526682}
+#toast .link{padding:7px 10px;color:#2354c4}
+@media(prefers-reduced-motion:no-preference){#toast:not(:empty){animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-8px)}}}
+.rub{white-space:nowrap;font-size:12px;font-weight:400;letter-spacing:0;color:inherit}
+.metric b .rub{display:block;line-height:18px;font-size:13px}
+.metric{align-items:flex-start}.metric button{min-width:0}.metric b{line-height:1.28}
+.bar b{width:136px;white-space:nowrap}
+td .rub{display:inline-block}body:has(#panel[open]) .chartbox td .rub{display:block;font-size:11px}
+@media(max-width:1150px){.metric b{font-size:20px}.chartbox td .rub{display:block}}
+.actions[open]>summary{margin-bottom:16px}.actions>h3,.actions>p{margin-left:24px}
+.maths{margin:18px 0 24px;border-block:1px solid #dfe6f0}
+.maths .math{margin:0;padding:0;border:0;border-bottom:1px solid #e3eaf3}
+.maths .math:last-child{border:0}
+.maths summary{padding:14px 0;font-size:14px;gap:6px;line-height:1.35}
+.maths summary b{margin-left:auto;white-space:nowrap;font-size:14px}
+.maths summary:hover{color:#2457c7}
+.math>div{background:#f4f7fc;padding:10px 12px;border-radius:10px;margin-bottom:12px}
+.operand{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#516580;padding:5px 0}
+.operand b{white-space:nowrap;font-weight:500;color:#192e4e}
+.operand:nth-child(3n){border-top:1px solid #d7e1ef;margin-top:5px;padding-top:9px;font-weight:600}
+.operand:nth-child(3n) b{font-weight:600}
+.mathnote{margin:10px 0;font-size:13px;color:#526682}
+.maths .math .math>div{background:white}
+
+.quality{background:#fff6e2;border-radius:10px;color:#80520d}
+.quality summary{width:100%;background:transparent;padding:10px 14px;cursor:pointer}
+.quality summary:after{margin-left:auto}
+.quality .warn{margin:0;padding:0 14px 12px 29px;background:transparent;line-height:1.6}
+.quality .warn>svg{display:none}
+.quality[open] summary{padding-bottom:6px}
+input::placeholder,textarea::placeholder{color:rgba(23,43,77,.61);opacity:1}#modal label input.suggested{color:rgba(23,43,77,.61);caret-color:#172b4d}
+.historyHead{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #dfe5ef;margin:22px 4px 8px;padding:14px 0 0 8px;font-size:12px;color:#586b85;font-weight:600}
+.conversation{display:flex;align-items:center;position:relative;border-radius:8px;margin-bottom:4px}
+.conversation:hover{background:#e8efff}
+.conversation button,.historyHead button{margin:0;font-size:13px}
+.conversation .resume{min-width:0;flex:1;padding:10px 0 10px 10px;gap:8px}
+.conversation .more,.historyHead button{width:30px;height:30px;padding:0;justify-content:center;flex:none}
+.conversation .more{font-size:20px;opacity:0}
+.conversation:hover .more,.conversation:focus-within .more,.more[aria-expanded=true]{opacity:1}
+.historyHead .clearHistory{width:auto;padding:0 4px;font-size:11px;color:#2457c7}.historyHead{flex-wrap:wrap}
+.context{position:absolute;top:100%;right:0;background:white;box-shadow:0 5px 20px #13264720;z-index:5;padding:4px;border:1px solid #dfe6ef;border-radius:10px;color:#172b4d}
+.danger{color:#bd3845}.removeHistory{background:#b33140;color:white}.removeHistory:hover{background:#972333;color:white}
+.positive,.lead strong.positive,.metric button b.positive{color:#087653}.negative,.lead strong.negative,.metric button b.negative{color:#bd3845}.pphelp{position:relative;display:inline-grid;place-items:center;vertical-align:middle;border:1px solid #71829b;border-radius:50%;width:18px;height:18px;font:600 12px Arial;color:#486080;cursor:help;letter-spacing:normal}.pphelp span{display:none;position:absolute;right:-16px;top:24px;width:272px;padding:12px;background:#172b4d;color:white;border-radius:9px;z-index:6;font:400 14px/1.45 Arial}.pphelp:is(:focus,:hover) span{display:block}@media print{.pphelp{display:none}}.reportTabs{display:flex;gap:20px;border-bottom:1px solid #dfe6ef;margin-bottom:20px}.reportTabs button{color:#536681;border-radius:0;padding:10px 4px;gap:8px;border-bottom:2px solid transparent}.reportTabs .on{background:white;color:#2156cb;border-color:#2156cb}.reportTabs span{font-size:12px;padding:1px 7px;background:#eef2f8;border-radius:8px}.reportTabs .on span{background:#e5eeff}@media screen{
+table{margin:12px 0;line-height:1.35}
+td,th,#panel td,#panel th{padding:7px 6px}
+#list td,#list th{padding:7px 8px}
+#list .report{padding:3px 0;line-height:1.35}
+#list .pill{padding:2px 7px;line-height:16px}
+#list td:not(:first-child){white-space:nowrap}
+@media(max-width:1150px){#list td,#list th{padding:6px 5px}}
+}</style>
+<header><button id="author" style="font-weight:700" title="Изменить ФИО и скачать HTML" onclick="edit()">Ольга Лысых</button><span>Продуктовый дизайнер (UX/UI)</span><span>22.12.2026</span><i></i><button onclick="render()">Прототип</button><button onclick="docs(1)">Описание для разработки</button><button onclick="docs(2)">Обоснование решений</button></header>
+<main></main><article class="doc" hidden></article><dialog id="modal"></dialog><dialog id="panel"></dialog><div role="status" id="toast"></div>
+<script>
+const names=['Пром','Торг','Логистик','Сервис','Строй','Агро*'],data=[[820,860,845,140,155,70,112,112,0],[610,825,590,95,330,60,74,41,1.9],[230,245,238,40,47,25,27,27,0],[85,88,86,12,14,8,9,9,0],[390,405,330,120,195,42,46,30,.8],[160,115,110,30,35,21,14,14,0]]
+
+
+const $=s=>document.querySelector(s),main=$('main'),modal=$('#modal'),panel=$('#panel'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),n=v=>v.toLocaleString('ru-RU',{maximumFractionDigits:2}),pct=v=>v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' %',signed=v=>(v>0?'+':'')+n(v)
+const pay=38,share=65,old=30,days=90,period='II–III кв. 2026',titles=['Дефицит средств','Налоговая нагрузка','Динамика выручки','Пени и просрочки','Общие контрагенты'],qs=['Почему в III квартале нам не хватило средств на уплату налогов в срок, хотя выручка выросла?','Какая компания группы больше всех нарастила налоговую нагрузку в III квартале?','Сравни выручку группы за II и III кварталы.','Сколько пеней заплатила группа в III квартале и из-за чего?','Есть ли у нас контрагенты, от которых зависят сразу несколько компаний группы?']
+const paths=['M4 19V9m8 10V4m8 15v-7','M5 12h14M12 5v14','M5 3h10l4 4v14H5zM9 11h6m-6 5h6','M5 12h14m-6-6 6 6-6 6','M12 20V4m-7 7 7-7 7 7','M12 3 2 21h20zM12 10v4m0 3v.1','M3 4h18v13H9l-5 4v-4H3z','M5 19 19 5M6 5h13v13','M3 5l7 14L21 5M10 5l3 6','M3 11a9 9 0 1 1 2 7M3 5v6h6','M4 4h16v16H4zM8 4v7h8V4M8 20v-5h8v5','M4 4l16 16M20 4 4 20','M5 8h14a2 2 0 0 1 2 2v7h-4M7 17H3v-7a2 2 0 0 1 2-2M7 8V3h10v5M7 14h10v7H7z']
+const icon=j=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[j]}"/></svg>`,btn=(t,c,k='',a='')=>`<button class="${k}" onclick="${c}" ${a}>${t}</button>`,sourceLabel=j=>[['Расчёт','Причины'],['Расчёт','Корректировка'],['Расчёт','Вклад компаний'],['Расчёт','Просрочка'],['Данные Торга','Данные Строя']][state.q][j-1],ref=j=>btn('<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2.5"/><path d="M11 3v14"/><path fill="currentColor" opacity=".22" stroke="none" d="M12 4h4q1 0 1 1v10q0 1-1 1h-4z"/></svg>'+sourceLabel(j),'source('+j+')','ref','data-src="'+j+'" aria-controls="panel" aria-expanded="false" title="Открыть в боковой панели · '+sourceLabel(j)+'" aria-label="'+sourceLabel(j)+' — открыть в боковой панели"'),row=(t,k='')=>`<div class="row ${k}">${t}</div>`,table=(h,r)=>`<table><thead><tr>${h.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${r.map(a=>`<tr>${a.map(t=>`<td>${t}</td>`).join('')}</tr>`).join('')}</tbody></table>`,today=()=>new Date().toLocaleDateString('ru-RU')
+let memory=false,reports=[],hist=[],state=null,view='home',rid=-1,calc,timer,search='',reportType=0
+try{[reports,hist]=JSON.parse(localStorage.vectorNext||'[[],[]]')}catch{memory=true}
+function persist(){try{localStorage.vectorNext=JSON.stringify([reports,hist])}catch{memory=true}}
+function closeToast(){clearTimeout(timer);$('#toast').replaceChildren()}
+function dismissLater(){clearTimeout(timer);timer=setTimeout(closeToast,6000)}
+function notify(s,saved=false){
+const el=$('#toast')
+el.innerHTML=(saved?'<span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg></span><div><b>Отчёт сохранён</b><small title="'+esc(s)+'">'+esc(s)+'</small></div>'+btn('Открыть','closeToast();openReport(4)','link'):esc(s))+btn(icon(11),'closeToast()','','aria-label="Закрыть уведомление"')
+el.onmouseenter=el.onfocusin=()=>clearTimeout(timer)
+el.onmouseleave=el.onfocusout=dismissLater
+dismissLater()
+}
+function quality(skip=false){return `<div class="warn">${icon(5)}<div>«Агро» · Неполные данные за III квартал, ${skip?'в выборку не входит':'только июль и август. Итоги предварительные'}.<br>«Логистик» · Данные не обновлялись 12 дней.</div></div>`}
+const company=j=>'Вектор-'+names[j],rows=[0,1,2,3,4,5],tax=i=>data[i][6]-data[i][7],debt=i=>data[i][4]-data[i][3],rate=(i,k,a=false)=>100*(data[i][5+k]-(a&&k&&!i?pay:0))/data[i][k],change=(i,a)=>rate(i,1,a)-rate(i,0),relative=(i,a)=>(rate(i,1,a)/rate(i,0)-1)*100
+function debtSum(v){return Number(v)===0?v:'<span class="debt">'+v+'</span>'}
+function money(v){return v+' <span class="rub">млн рублей</span>'}
+function fieldSum(k,v){return money(k===3||k===4?debtSum(n(v)):n(v))}
+function analyze(s){
+const {q,m}=s,ids=m==='full'?rows.slice(0,5):m==='trade'?[1]:m==='late'?rows.filter(j=>tax(j)>0):rows,
+sum=k=>ids.reduce((v,j)=>v+data[j][k],0),[a,b,c,d,e,g,h,u,p]=data[0].map((_,k)=>sum(k)),delta=b-a,gap=b-c,late=h-u,T=data[1],P=data[0],M=T[4]*share/100,adj=m==='adj',abs=m==='abs',rank=j=>abs?data[j][6]-data[j][5]:change(j,adj),order=ids.slice(0,5).sort((i,j)=>rank(j)-rank(i)),lead=order[0],L=data[lead],solo=m==='trade'
+let headline,text,metrics,chart,proof,action,options=[],reason=''
+const pair=(title,x,y,lab,idx=ids)=>{
+let max=Math.max(...idx.flatMap(j=>[data[j][x],data[j][y]]))
+return `<h3>${title}</h3><div class="muted"><span class="dot" style="background:#b3c9f8"></span>${lab[0]}　<span class="dot"></span>${lab[1]}　·　млн рублей　 /　 ${lab[2]}</div><div class="chart">`+idx.map(j=>{
+let l=data[j][x],r=data[j][y],tip=`${company(j)} · ${lab[0]} ${n(l)} млн рублей · ${lab[1]} ${n(r)} млн рублей`
+return btn(`<span>${company(j)}</span><div class="tracks">${[l,r].map(v=>`<div style="width:${100*v/max}%"></div>`).join('')}</div><b>${money(x===3?debtSum(signed(r-l)):signed(r-l))}</b>`,`source(1,${j})`,'bar',`title="${tip}" aria-label="${tip}"`) }).join('')+'</div>'}
+const mer=`С июля «Торг» увеличил отсрочку для ООО «Меридиан» с ${old} до ${days} дней. На него приходится ${share} % дебиторской задолженности «Торга».`
+const merAction=['Обсудить с покупателем поэтапную оплату',mer,'Ускорить поступления','Изменение условий может осложнить отношения с покупателем','Договор, сроки по накладным и платёжный календарь']
+if(q===0){
+headline=`${late} млн рублей налогов не уплатили в срок`
+text=`Выручка выросла на ${delta} млн рублей, но поступления оказались на ${gap} млн рублей ниже выручки ${ref(1)}. Разрыв мог вызвать нехватку ликвидности. Для проверки этой гипотезы нужны остатки на счетах и остальные расходы группы ${ref(2)}.`
+metrics=[['Выручка III',n(b)],['Поступления III',n(c)],['Прирост долга',debtSum(signed(e-d))],['Налоги в срок',u+' из '+h]]
+chart=pair('Выручка и поступления за III квартал',1,2,['Выручка','Поступления','справа денежная разница'])+`<details><summary>Долг покупателей вырос с ${debtSum(d+" млн рублей")} до ${debtSum(e+" млн рублей")}</summary>${pair('Дебиторская задолженность',3,4,['30 июня','Конец периода*','изменение'])}</details>`
+reason=`«Торг» не уплатил вовремя ${debtSum(tax(1)+" млн рублей")}, «Строй» — ${debtSum(tax(4)+" млн рублей")} ${ref(1)}. Долг покупателей «Торга» вырос с ${debtSum(T[3]+" млн рублей")} до ${debtSum(T[4]+" млн рублей")}. ${mer}`
+proof=[`Выручка III − II = ${b} млн рублей − ${a} млн рублей = ${delta} млн рублей. Выручка III − поступления = ${b} млн рублей − ${c} млн рублей = ${gap} млн рублей. Изменение ДЗ = ${e} млн рублей − ${d} млн рублей = ${e-d} млн рублей. К уплате − в срок = ${h} млн рублей − ${u} млн рублей = ${late} млн рублей. ${ids.filter(tax).map(j=>company(j)+' · '+data[j][6]+' млн рублей − '+data[j][7]+' млн рублей = '+tax(j)+' млн рублей').join('. ')}`,`«Торг» · ${T[4]} млн рублей − ${T[3]} млн рублей = ${debt(1)} млн рублей. ${mer} Сроки поступлений, остатки и прочие расходы неизвестны. Совпадение разницы с ростом ДЗ не доказывает причину дефицита.`]
+action=merAction
+}else if(q===1){
+let diff=rank(lead),unit=abs?' млн рублей':' п. п.',amount=P[6]-pay
+headline=`«${company(lead)}» лидирует по росту ${abs?'суммы налогов':'нагрузки'} · ${signed(diff)}${unit}`
+text=`${adj?"После корректировки":"Среди компаний с полными кварталами"} ${abs?'налоги лидера выросли с '+L[5]+' млн рублей до '+L[6]+' млн рублей':'доля налогов в выручке лидера выросла с '+pct(rate(lead,0))+' до '+pct(rate(lead,1,adj))} ${ref(1)}. ${adj?"У «Прома» после корректировки рост составил "+signed(change(0,true))+" п. п.":"Без разового платежа «Прома» наибольший рост нагрузки у «Сервиса» — "+signed(change(3,true))+" п. п."} ${ref(2)}`
+metrics=[['Пром · налоги II',P[5]],['Пром · налоги III',P[6]],['Рост суммы',signed(P[6]-P[5])],['Без отсрочки',amount]]
+options=[['','Нагрузка'],['adj','Без разового платежа'],['abs','Сумма налогов']]
+chart=`<h3>Изменение за квартал · ${unit}</h3><div class="muted">Слева снижение, справа рост. «Агро» вне рейтинга.</div><div class="chart">`+order.map(j=>{
+let v=rank(j),w=Math.abs(v)*50/Math.max(...order.map(k=>Math.abs(rank(k))))
+return btn(`<span>${company(j)}</span><div class="tracks" style="position:relative;border-radius:0"><div style="position:absolute;left:50%;width:1px;height:20px;top:-5px;background:#a5b4ca"></div><div style="margin-left:${50-(v<0?w:0)}%;width:${w}%;background:${v<0?'#ab652e':'#3065dd'}"></div></div><b>${abs?money(signed(v)):signed(v)+" п. п."}</b>`,`source(1,${j})`,'bar',`title="${company(j)} · ${abs?data[j][5]+' млн рублей → '+data[j][6]+' млн рублей':pct(rate(j,0))+' → '+pct(rate(j,1,adj))}"`) }).join('')+'</div>'
+reason=`В августе «Пром» планово погасил отсрочку 2025 года на ${pay} млн рублей. Нагрузка выросла с ${pct(rate(0,0))} до ${pct(rate(0,1))}, без платежа она составила бы ${pct(rate(0,1,true))} ${ref(2)}.`
+proof=[`Нагрузка = налоги к уплате / выручка × 100 %. Изменение в п. п. = нагрузка III − нагрузка II. Относительный рост = (нагрузка III / нагрузка II − 1) × 100 %. ${company(lead)} · ${abs?L[6]+' млн рублей − '+L[5]+' млн рублей':`((${L[6]} млн рублей / ${L[1]} млн рублей) − (${L[5]} млн рублей / ${L[0]} млн рублей)) × 100`} = ${n(diff)}${unit}.`,`Пром · ${P[6]} млн рублей − ${P[5]} млн рублей = ${P[6]-P[5]} млн рублей. В III квартал включено плановое погашение отсрочки 2025 года. ${P[6]} млн рублей − ${pay} млн рублей = ${amount} млн рублей. ${amount} млн рублей / ${P[1]} млн рублей × 100 % = ${pct(rate(0,1,true))}. Сервис · ${L===data[3]?L[5]:data[3][5]} млн рублей / ${data[3][0]} млн рублей → ${data[3][6]} млн рублей / ${data[3][1]} млн рублей · ${pct(rate(3,0))} → ${pct(rate(3,1))}.`]
+action=['Разделить текущие и разовые платежи в бюджете',reason,'Точнее оценить регулярные выплаты','Можно недооценить потребность в деньгах при исключении обязательного платежа','График погашения отсрочек и состав налогов']
+}else if(q===2){
+headline=`Выручка ${solo?'«Торга»':m==='full'?'пяти компаний':'группы'} выросла на ${delta} млн рублей`
+text=`В III квартале ${n(b)} млн рублей против ${n(a)} млн рублей во II квартале ${ref(1)}. ${solo?'Показаны только данные «Вектор-Торг».':`Самый большой вклад у «Торга» — ${signed(T[1]-T[0])} млн рублей ${ref(2)}.`}`
+metrics=[['II квартал',n(a)],['III квартал',n(b)],['Изменение',signed(delta)],['Рост','+'+pct(delta/a*100)]]
+chart=pair('Вклад компаний в изменение выручки',0,1,['II квартал','III квартал','вклад в млн рублей'])
+reason=solo?'Фильтр применён к обоим кварталам.':m==='full'?'«Агро» исключено из обоих кварталов из-за отсутствия сентября. Сравнение охватывает один и тот же состав.':'* У «Агро» только два месяца. Отрицательная разница не подтверждает спад бизнеса.'
+proof=[`Сумма выручки по выбранным компаниям. III − II = ${b} млн рублей − ${a} млн рублей = ${delta} млн рублей. Рост = ${delta} млн рублей / ${a} млн рублей × 100 % = ${pct(delta/a*100)}. ${reason}`,ids.map(j=>`${company(j)} · ${data[j][1]} млн рублей − ${data[j][0]} млн рублей = ${signed(data[j][1]-data[j][0])} млн рублей`).join('. ')]
+action=['Проверить денежные поступления «Торга»',`При выручке ${T[1]} млн рублей поступило ${T[2]} млн рублей`,'Уточнить прогноз ликвидности','Отгрузки и оплаты могут относиться к разным периодам','Реестр отгрузок и сроки оплаты']
+}else if(q===3){
+headline=`За III квартал уплачено ${n(p)} млн рублей пеней`
+text=`Пени есть только у «Торга» и «Строя» ${ref(1)}. Обе компании не полностью уплатили налоги в срок. Это вероятная причина пеней, но точные периоды просрочки и детализация начислений неизвестны ${ref(2)}.`
+metrics=[['Торг',n(T[8])],['Строй',n(data[4][8])],['Просрочка по налогам',debtSum(late)]]
+chart='<h3>Распределение пеней</h3>'+ringChart(ids,p)+table(['Компания','К уплате','В срок','Просрочка','Пени','Доля'],ids.map(j=>[company(j),money(data[j][6]),money(data[j][7]),money(debtSum(tax(j))),money(n(data[j][8])),pct(data[j][8]/p*100)]))
+proof=[ids.map(j=>company(j)+' · '+n(data[j][8])+' млн рублей / '+n(p)+' млн рублей × 100 % = '+pct(data[j][8]/p*100)).join('. '),`К уплате − в срок = ${h} млн рублей − ${u} млн рублей = ${late} млн рублей. Даты и основания начислений не приведены. Уплата пеней могла относиться к прежним периодам.`]
+action=['Сверить начисления по двум компаниям',`Пени ${n(p)} млн рублей и просрочка ${late} млн рублей`,'Выяснить причины начислений','Ошибочная привязка пеней к этому кварталу','Выписки и даты платежей']
+}else{
+headline='ООО «Меридиан» — общий покупатель двух компаний'
+text=`На него приходится ${share} % долга покупателей «Торга» ${ref(1)}. Для «Строя» это основной заказчик, его доля неизвестна ${ref(2)}. Такая концентрация создаёт риск одновременной задержки поступлений.`
+metrics=[['Вся ДЗ «Торга»',debtSum(T[4])],['Долг «Меридиана»',debtSum(n(M))],['Доля',share+' %']]
+chart=row(btn(`Вектор-Торг<small class="debt">${n(M)} млн рублей долга</small>`,'source(1,1)','outline')+'<i></i><b>ООО «Меридиан»</b><i></i>'+btn('Вектор-Строй<small>Основной заказчик</small>','source(2,4)','outline'),'network')+'<p class="muted">Сплошная линия — сумма известна. Пунктир — размер зависимости не указан.</p>'
+reason=mer+' Длительная отсрочка сама по себе не означает просрочку. Без реестра покупателей проверить другие связи нельзя.'
+proof=[`ДЗ «Торга» на 30.09 · ${T[4]} млн рублей × ${share} % = ${n(M)} млн рублей. ${mer}`,`По дополнительным сведениям основной заказчик «Строя» — ООО «Меридиан». Из общей ДЗ ${data[4][4]} млн рублей его долю выделить нельзя. Подтверждены две связи с одним покупателем.`]
+action=merAction
+}
+metrics=metrics.map(([k,v])=>[k,String(v).includes('%')?v:money(v)])
+return {ids,headline,text,metrics,chart,proof,action,options,reason}
+}
+
+const modes={'':'Все доступные данные',full:'Исключи компании с неполными данными',trade:'Покажи только Вектор-Торг',adj:'Исключи разовый налоговый платёж',abs:'Сравни суммы налогов',late:'Покажи компании с просрочкой'}
+function raw(ids,cols=[0,1,2,3,4,5,6,7,8]){
+return table(['Компания',...cols.map(k=>['Выручка II','Выручка III','Поступления III','ДЗ 30.06','ДЗ 30.09*','Налоги II','Налоги III','В срок III','Пени III'][k])],ids.map(j=>[company(j),...cols.map(k=>fieldSum(k,data[j][k]))]).concat([['Сумма',...cols.map(k=>fieldSum(k,ids.reduce((v,j)=>v+data[j][k],0)))] ]))}
+
+panel.addEventListener('close',()=>document.querySelectorAll('.ref').forEach(el=>el.setAttribute('aria-expanded','false')))
+function breakdown(q,j,ids){
+const sum=k=>ids.reduce((s,i)=>s+data[i][k],0),moneyText=x=>n(x)+' млн рублей'
+const entry=(label,val)=>'<div class="operand"><span>'+label+'</span><b>'+val+'</b></div>'
+const block=(title,amount,content,red=false)=>'<details class="math"><summary><span>'+title+'</span><b class="'+(red?'debt':'')+'">'+amount+'</b></summary><div>'+content+'</div></details>'
+const diff=(title,l,a,r,b,red=false)=>block(title,moneyText(a-b),entry(l,moneyText(a))+entry('− '+r,moneyText(b))+entry('Разница',red?debtSum(moneyText(a-b)):moneyText(a-b)),red)
+const note=t=>'<p class="mathnote">'+t+'</p>'
+const late=diff('Не уплачено в срок','К уплате',sum(6),'В срок',sum(7),true)
+const byFirm=block('По компаниям',ids.filter(tax).length+' из '+ids.length,ids.filter(tax).map(i=>diff(company(i),'К уплате',data[i][6],'В срок',data[i][7],true)).join(''))
+const revenue=diff('Прирост выручки','III квартал',sum(1),'II квартал',sum(0))
+const gap=diff('Разрыв поступлений','Выручка III',sum(1),'Поступления III',sum(2))
+const dz=diff('Рост долга покупателей','Конец периода',sum(4),'На 30 июня',sum(3),true)
+const trade=diff('Рост долга у «Торга»','На 30 сентября',data[1][4],'На 30 июня',data[1][3],true)
+const mer=block('Долг «Меридиана»',moneyText(data[1][4]*share/100),entry('ДЗ «Торга»',moneyText(data[1][4]))+entry('× Доля покупателя',share+' %')+entry('Долг покупателя',debtSum(moneyText(data[1][4]*share/100))),true)
+let out=''
+if(q===0)out=j===1?late+byFirm+gap+dz+revenue:trade+mer+note('С июля отсрочка выросла с '+old+' до '+days+' дней. Для проверки причины дефицита нужны даты оплат, остатки и расходы.')
+if(q===1){
+let adj=j===2||state.m==='adj',abs=j===1&&state.m==='abs'
+let correction=diff('Налоги «Прома»','По графику',data[0][6],'Отсрочка 2025 года',pay)
+out=(j===2?correction:'')+note(abs?'Сумма налогов III квартала минус сумма II квартала.':'Нагрузка = налоги / выручка × 100 %. Изменение в п. п. = нагрузка III − нагрузка II. Относительный рост = (нагрузка III / нагрузка II − 1) × 100 %. Используем доли до округления.'+(adj?' У «Прома» исключено плановое погашение отсрочки.':''))+ids.slice().sort((a,b)=>abs?(data[b][6]-data[b][5])-(data[a][6]-data[a][5]):change(b,adj)-change(a,adj)).map(i=>abs?diff(company(i),'III квартал',data[i][6],'II квартал',data[i][5]):block(company(i),signed(change(i,adj))+' п. п.',[0,1].map(k=>entry('Налоги '+(k?'III':'II'),moneyText(data[i][5+k]-(adj&&k&&!i?pay:0)))+entry('÷ Выручка',moneyText(data[i][k]))+entry('Нагрузка '+(k?'III':'II'),pct(rate(i,k,adj)))).join('')+entry('Относительный рост',signed(relative(i,adj))+' %'))).join('')+(j!==2?correction:'')
+}
+if(q===2)out=j===1?revenue+block('Темп прироста',pct((sum(1)-sum(0))/sum(0)*100),entry('Прирост',moneyText(sum(1)-sum(0)))+entry('÷ Выручка II',moneyText(sum(0)))+entry('× 100 %',pct((sum(1)-sum(0))/sum(0)*100))):ids.slice().sort((a,b)=>data[b][1]-data[b][0]-data[a][1]+data[a][0]).map(i=>diff(company(i),'III квартал',data[i][1],'II квартал',data[i][0])).join('')+note('Для «Агро» отсутствует сентябрь. Сравнение двух месяцев с кварталом не доказывает спад.')
+if(q===3)out=j===1?block('Всего пеней',moneyText(sum(8)),ids.filter(i=>data[i][8]).map(i=>entry(company(i),moneyText(data[i][8]))).join('')+entry('Сумма',moneyText(sum(8))))+ids.filter(i=>data[i][8]).map(i=>block(company(i),pct(data[i][8]/sum(8)*100),entry('Пени компании',moneyText(data[i][8]))+entry('÷ Пени группы',moneyText(sum(8)))+entry('× 100 %',pct(data[i][8]/sum(8)*100)))).join(''):late+byFirm+note('Периоды начисления пеней неизвестны. Связь с просрочкой этого квартала требует проверки.')
+if(q===4)out=j===1?mer+trade+note('С июля срок оплаты увеличен с '+old+' до '+days+' дней.'):block('Доля в ДЗ «Строя»','Неизвестна',entry('Вся ДЗ «Строя»',moneyText(data[4][4]))+note('ООО «Меридиан» — основной заказчик. Сумма его долга отдельно не указана.'))
+return '<div class="maths">'+out.replace('<details class="math">','<details class="math" open>')+'</div>'
+}
+function source(j=1,index){
+const q=state.q,ids=q===1?calc.ids.filter(k=>k!==5):calc.ids
+const cols=[[0,1,2,3,4,6,7],[0,1,5,6],[0,1,2],[6,7,8],[3,4]][q]
+const fields=['Выручка II','Выручка III','Поступления III','ДЗ на 30.06','ДЗ на 30.09*','Налоги II','Налоги III','В срок III','Пени III']
+const selected=index===undefined?ids:[index]
+const value=k=>selected.reduce((a,b)=>a+data[b][k],0)
+let lines=cols.map(k=>[fields[k],fieldSum(k,value(k))])
+if(q===0||q===3)lines.push(['Не в срок',money(debtSum(value(6)-value(7)))])
+if(q===0||q===4)lines.push(['Изменение ДЗ',money(debtSum(signed(value(4)-value(3))))])
+if(q===2)lines.push(['Прирост',money(signed(value(1)-value(0)))],['Динамика',pct((value(1)-value(0))/value(0)*100)])
+if(q===1&&index!==undefined)lines.push(['Нагрузка II',pct(rate(index,0))],['Нагрузка III',pct(rate(index,1))],['III без отсрочки',pct(rate(index,1,true))],['Изменение',signed(change(index,j===2||state.m==='adj'))+' п. п.'],['Относительный рост',signed(relative(index,j===2||state.m==='adj'))+' %'])
+panel.innerHTML=row('<small>'+sourceLabel(j)+'　 /　 '+period+'</small><i></i>'+btn(icon(11),'panel.close()','','aria-label="Закрыть"'))+`<h2>${titles[q]}</h2><small>${modes[state.m]} · млн рублей</small>${breakdown(q,j,ids)}<label>Проверить значения<select onchange="source(${j},this.value===''?undefined:Number(this.value))"><option value="">Вся выборка · ${ids.length} комп.</option>${ids.map(k=>`<option value="${k}" ${index===k?'selected':''}>${company(k)}</option>`).join('')}</select></label>`+table(['Показатель','Значение'],lines)+`<details><summary>По компаниям · ${ids.length}</summary>${cols.map(k=>`<b>${fields[k]}</b>`+table(['Компания','Сумма'],ids.map(i=>[company(i),fieldSum(k,data[i][k])]))).join('')}${q===1?table(['Компания','II','III','III скорр.'],ids.map(i=>[company(i),pct(rate(i,0)),pct(rate(i,1)),pct(rate(i,1,true))])):''}</details>`+quality(!ids.includes(5))+'<p class="muted">ДЗ — дебиторская задолженность. * Для «Агро» конец периода — август.</p><small>Источник · Тестовое задание, стр. 3. Таблица показателей компаний и дополнительные сведения. Даты загрузки не указаны.</small>'
+tintGrowth(panel);if(!panel.open)panel.show()
+document.querySelectorAll('.ref').forEach(el=>el.setAttribute('aria-expanded',el.dataset.src==j))
+panel.scrollTop=0
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.open&&!modal.open)panel.close()})
+function leadTitle(h,q){
+return h.replace(q===1?/\+[\d,]+ (?:п\. п\.|млн рублей)/:q===4?/ООО «Меридиан»/:/[\d,]+ млн рублей/,t=>(q===0?'<strong class="debt">':'<strong>')+t+'</strong>')
+}
+function statusBlock(skip){return `<details class="quality"><summary>Качество данных · ${skip?'«Агро» вне выборки':'«Агро» без сентября'} · «Логистик» 12 дней без обновлений</summary>${quality(skip)}</details>`}
+function ringChart(ids,p){
+return row(`<div class="ring"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" stroke="#91b5fc" stroke-width="5" fill="none"/><circle cx="21" cy="21" r="16" stroke="#3065dd" stroke-width="5" fill="none" pathLength="100" stroke-dasharray="${data[1][8]/p*100} 100"/></svg><b>${n(p)}<small>млн рублей</small></b></div><div class="shares">${ids.filter(i=>data[i][8]).map(i=>btn(`<span class="dot"></span>${company(i)}<i></i>${n(data[i][8])} млн рублей <b>${pct(data[i][8]/p*100)}</b>`,`source(1,${i})`)).join('')}</div>`)
+}
+function input(home=false){return `<form onsubmit="event.preventDefault();ask()"><textarea rows="${home?3:2}" aria-label="Вопрос" oninput="this.nextElementSibling.disabled=!this.value.trim()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();ask()}" placeholder="${home?'Например, почему денег на налоги не хватило?':'Задайте вопрос или уточните результат…'}"></textarea><button disabled class="blue" aria-label="Отправить">${icon(4)}</button></form><div id="hint" role="status"></div>`}
+function suggestions(){return qs.map((t,j)=>btn(icon([0,2,9,12,6][j])+t+'<i></i>'+icon(7),`start(${j})`)).join('')}
+function mergeHistory(){
+ const grouped=new Map()
+ for(const s of hist){
+  if(!grouped.has(s.q))grouped.set(s.q,{...s,trail:[...s.trail]})
+  else{
+   const current=grouped.get(s.q)
+   const turns=x=>[...x.trail.map((v,i)=>({m:v.m,t:i?x.trail[i-1].t:x.t})),{m:x.m,t:x.trail.at(-1)?.t||x.t}]
+   const recent=turns(current),seen=new Set(recent.map(x=>x.m+'|'+x.t))
+   const older=turns(s).filter(x=>!seen.has(x.m+'|'+x.t))
+   if(older.length){
+    const all=older.concat(recent)
+    current.t=all[0].t
+    current.trail=all.slice(1).map((v,i)=>({m:all[i].m,t:v.t}))
+   }
+  }
+ }
+ if(hist.length!==grouped.size){hist=[...grouped.values()];persist()}
+}
+mergeHistory()
+function start(q,t=qs[q]){
+ const old=hist.find(x=>x.q===q)
+ if(old&&old.m===''&&(old.trail.at(-1)?.t||old.t)===t)return show(old)
+ show({q,t,m:'',trail:old?[...old.trail,{m:old.m,t}]:[]})
+}
+function show(s){
+ const old=hist.find(x=>x.q===s.q)
+ state={...s,name:old?.name||''}
+ hist=[state,...hist.filter(x=>x.q!==s.q)]
+ view='answer';rid=-1;persist();render()
+}
+function historyUI(){
+ return '<div class="historyHead">История запросов'+(hist.length?btn('Очистить','manage(-1)','clearHistory','title="Очистить историю" aria-label="Очистить историю"'):'')+'</div>'+(hist.length?hist.map((s,i)=>'<div class="conversation '+(state===s?'on':'')+'">'+btn(icon(6)+'<span class="cut">'+esc(s.name||titles[s.q])+'</span>','show(hist['+i+'])','resume','title="'+esc(s.t)+'"')+btn('⋯','toggleMenu(this)','more','aria-label="Действия с диалогом" aria-expanded="false"')+'<div class="context" hidden>'+btn('Переименовать','manage('+i+',true)')+btn('Удалить','manage('+i+')','danger')+'</div></div>').join(''):'<p class="muted" style="padding:0 12px">Здесь появятся ваши вопросы</p>')
+}
+function closeMenus(){document.querySelectorAll('.context:not([hidden])').forEach(el=>{el.hidden=true;el.previousElementSibling.setAttribute('aria-expanded','false')})}
+function toggleMenu(el){const open=el.nextElementSibling.hidden;closeMenus();el.nextElementSibling.hidden=!open;el.setAttribute('aria-expanded',String(open))}
+document.addEventListener('click',e=>{if(!e.target.closest('.more'))closeMenus()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenus()})
+function manage(i,rename=false){
+ const s=hist[i],all=i===-1
+ modal.innerHTML='<h2>'+(rename?'Переименовать диалог':all?'Очистить историю?':'Удалить диалог?')+'</h2>'+(rename?'<label>Название диалога<input maxlength="60" required></label>':'<p>'+(all?'Все диалоги будут удалены.':'Диалог «'+esc(s.name||titles[s.q])+'» будет удалён.')+' Сохранённые отчёты останутся доступны.</p>')+row('<i></i>'+btn('Отмена','modal.close()')+btn(rename?'Сохранить':all?'Очистить':'Удалить','',rename?'blue':'removeHistory'))
+ const field=modal.querySelector('input'),commit=modal.querySelector('button:last-child')
+ if(field){field.value=s.name||titles[s.q];field.oninput=()=>field.setCustomValidity('');field.onkeydown=e=>{if(e.key==='Enter')commit.click()}}
+ commit.onclick=()=>{
+  if(rename){
+   const name=field.value.trim()
+   if(!name||hist.some(x=>x!==s&&(x.name||titles[x.q]).toLowerCase()===name.toLowerCase())){field.setCustomValidity('Введите уникальное непустое название');field.reportValidity();return}
+   s.name=name
+  }else hist=all?[]:hist.filter(x=>x!==s)
+  modal.close();persist()
+  if(!rename&&view==='answer'&&(all||state===s))go('home')
+  else document.querySelector('.history').innerHTML=historyUI()
+ }
+ modal.showModal();if(field)field.select()
+}
+function refine(m,t=modes[m]){if(m===state.m)return notify('Этот режим уже выбран');show({...state,m,trail:[...state.trail,{m:state.m,t}]})}
+function ask(){
+let t=$('textarea').value.trim(),s=t.toLowerCase().replaceAll('ё','е'),q=state?.q
+if(!t)return
+if(state&&/расчет|источник/.test(s))return source()
+if(state&&/всем компан|верни все/.test(s))return refine('',t)
+if(q===2&&/неполн|без.*агро|исключ.*агро/.test(s))return refine('full',t)
+if(q===2&&/только.*торг/.test(s))return refine('trade',t)
+if(q===1&&/разов|без.*38/.test(s))return refine('adj',t)
+if(q===3&&/компан.*просроч/.test(s))return refine('late',t)
+let j=[/не хват|дефицит|хватило|нехват|кассов/,/нагруз|нараст.*налог/,/выруч/,/пен[ияеь]/,/контрагент|завис|меридиан/].findIndex(r=>r.test(s))
+if(j<0||/202[0-57-9]|202[0-9][0-9]|2027|помесяч|за месяц|по месяц|по год|в следующ|в прошлом|в первом|в четверт|в январ|в июл|в август|в сентябр|прогноз|прибыл|следующ|прошл.*год|iv кв|четверт|январ|дивиденд|марж|бюджет|только|исключи/.test(s)){$('#hint').innerHTML='<p class="warn">Для этого запроса недостаточно данных. Выберите один из пяти вопросов.</p>'+(state?suggestions():'');return}
+$('#hint').textContent='Рассчитываю показатели…';requestAnimationFrame(()=>start(j,t))}
+function result(s){
+calc=analyze(s)
+let {headline,text,metrics,chart,proof,action,options,reason,ids}=calc,{q,m,t,trail}=s
+let choices=q===2?['full','trade']:q===1?['adj']:q===3?['late']:[]
+return (view==='report'?reportHead():row('<small>AI-аналитика　 /　 '+period+'　 /　 млн рублей</small><i></i>'+btn(icon(10)+'Сохранить отчёт','saveDialog()','blue')))+`<p class="question">${esc(t)}</p>`+(trail.length?`<details class="hide"><summary>Предыдущие ответы · ${trail.length}</summary>${trail.map((v,j)=>{let r=analyze({...s,m:v.m});return `<div class="box"><small>${esc(j?trail[j-1].t:t)}</small><h3>${r.headline}</h3>${r.text.replace(/<button.*?<\/button>/g,'')}${r.chart.replace(/onclick=".*?"/g,'disabled')}</div>`}).join('')}</details><b>${esc(trail.at(-1).t)}</b>`:'')+`<h2 class="lead">${leadTitle(headline,q)}${q===1&&m!=='abs'?'<span class="pphelp" tabindex="0" aria-label="Что такое процентные пункты?" aria-describedby="ppdesc">i<span role="tooltip" id="ppdesc">Процентные пункты показывают разницу между двумя долями. Нагрузка выросла с '+pct(rate(m==='adj'?3:0,0))+' до '+pct(rate(m==='adj'?3:0,1,m==='adj'))+'. Разница рассчитана до округления.</span></span>':''} ${ref(1)}</h2><p>${text.replace(ref(1),"").replace(/ +\./g,".").replace(ref(2)+".",". "+ref(2)).replace(/ +\./g,".")}</p>`+`<div class="metric">${metrics.map(([k,v],j)=>btn(`<label>${k}</label><b>${v}</b>`,`source(${q===1&&j===3?2:1})`)).join('')}</div>`+(options.length?row(options.map(([v,k])=>btn(k,`refine('${v}','${k}')`,v===m?'on':'')).join(''),'seg'):'')+statusBlock(!ids.includes(5)||q===1)+'<div class="chartbox">'+chart+'</div>'+(reason?`<p>${reason} ${ref(q===4?1:2)}</p>`:'')+row(btn(icon(2)+'Данные и расчёты','source()','outline')+'<small>Таблица показателей · '+(q===1?ids.length-1:ids.length)+' комп.</small>','hide')+`<details class="actions"><summary>Возможные действия</summary><h3>${action[0]}</h3>${action.slice(1).map((v,j)=>`<p><b>${['Основание','Ожидаемый эффект','Риск','Проверить'][j]}</b>　${v} ${j?'':ref(q===2?1:2)}</p>`).join('')}</details>`+(view==='report'?btn('Продолжить анализ '+icon(3),'show(state,false)','blue hide'):row(choices.filter(v=>v!==m).map(v=>btn(modes[v],`refine('${v}')`,'link')).join('')+(m?btn('Покажи показатели по всем компаниям',`refine('','Покажи показатели по всем компаниям')`,'link'):'')+btn('Покажи расчёты','source()','link'),'wrap')+input())}
+const standard=['Выручка','Налоговые обязательства','Дебиторская задолженность','Поступления от покупателей'].map((t,j)=>({t,j,created:'Не указана',updated:'Не указана'}))
+function reportHead(){let r=[...standard,...reports][rid];return `<h2>${esc(r.t)}</h2><p class="muted">${rid===3?"III кв. 2026":period} · млн рублей　 /　 Пересчёт · ${r.updated}</p>`+row(btn(icon(9)+'Обновить','refreshReport()','outline')+btn(icon(12)+'Печать / PDF','window.print()','outline')+btn('К отчётам',`go('library')`,'link'),'hide')+'<br>'}
+function refreshReport(){[...standard,...reports][rid].updated=today();persist();render();notify('Пересчитано по локальным данным. Новых сведений нет.')}
+let quarter=0
+function standardTable(){
+let cols=[[0,1],[5,6,7],[3,4],[2]][rid]
+if(rid===3)return raw(rows,cols)
+return row(['Оба квартала','II квартал','III квартал'].map((t,j)=>btn(t,'quarter='+j+';render()',j===quarter?'on':'')).join(''),'seg hide')+'<p class="muted">'+['II–III кв. 2026','II кв. 2026','III кв. 2026'][quarter]+'</p>'+raw(rows,quarter===1?cols.slice(0,1):quarter===2?cols.slice(1):cols)
+}
+function openReport(j){quarter=0;rid=j;view='report';state=[...standard,...reports][j].s;render()}
+function reportTabs(){return '<div class="reportTabs" role="group" aria-label="Виды отчётов">'+[0,2,1].map(i=>btn(['Все отчёты','Типовые','Сохранённые'][i]+' <span>'+[standard.length+reports.length,standard.length,reports.length][i]+'</span>','switchReports('+i+')',reportType===i?'on':'','aria-pressed="'+(reportType===i)+'"')).join('')+'</div>'}
+function switchReports(i){reportType=i;search='';render();document.querySelector('.reportTabs .on').focus()}
+function library(){return '<small>ГРУППА «ВЕКТОР»　 /　 2026</small><h1>Отчёты</h1>'+reportTabs()+row(`<input type="search" placeholder="Поиск по названию" aria-label="Поиск" value="${esc(search)}" oninput="search=this.value;listReports()"><i></i>`+btn('Новый диалог',`go('home')`,'blue'))+'<div id="list"></div>'+quality()+'<small>Даты относятся к созданию и пересчёту отчёта. Время загрузки исходных данных неизвестно.</small>'}
+function listReports(){let r=[...standard,...reports].map(({t,s,created,updated},j)=>!t.toLowerCase().includes(search.trim().toLowerCase())||reportType&&reportType!==(s?2:1)?null:[btn('<span>'+esc(t)+'</span>',`openReport(${j})`,'report'),s?'<span class="pill">AI</span>':'<span class="pill std">Типовой</span>',j===3?'III кв. 2026':period,created,updated,s?.m==='trade'?'Только Торг':s?.m==='full'?'Есть устаревшие':'Неполные']).filter(Boolean)
+$('#list').innerHTML=r.length?table(['Название','Тип','Период','Создан','Обновлён','Данные'],r):reportType===2&&!search?'<p class="box">Здесь появятся ваши отчёты. Откройте ответ в диалоге и нажмите «Сохранить отчёт».</p>':'<p class="box">По вашему запросу отчёты не найдены.</p>'}
+function saveDialog(){
+modal.innerHTML=`<h2>Сохранить отчёт</h2><label>Название<input maxlength="80" oninput="checkName()" placeholder="${titles[state.q]}${state.m?' · '+modes[state.m]:''}"></label><p>${state.q===0?leadTitle(calc.headline,0):calc.headline}</p><small>${period} · ${modes[state.m]}</small><p id="error"></p>`+row('<i></i>'+btn('Отмена','modal.close()')+btn('Сохранить','save()','blue'))
+tintGrowth(modal);modal.showModal();checkName()}
+function reportName(){const field=$('#modal input');return field.value.trim()||field.placeholder}
+function checkName(){let t=reportName(),bad=!t||[...standard,...reports].some(r=>r.t.toLowerCase()===t.toLowerCase());$('#error').textContent=bad?'Укажите уникальное непустое название':'';$('#modal .blue').disabled=bad;return !bad}
+function save(){if(!checkName())return;reports.unshift({t:reportName(),s:state,created:today(),updated:today()});persist();modal.close();search='';reportType=2;go('library');notify(reports[0].t,true)}
+function go(v){view=v;state=null;render()}
+function tab(j){panel.close();main.dataset.page=view;document.querySelectorAll('header button:not(#author)').forEach((el,k)=>el.classList.toggle('on',j===k));main.style.display=j?'none':'grid';$('.doc').hidden=!j;scrollTo(0,0)}
+function tintGrowth(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[]
+ while(walker.nextNode())if(/[+−-]\d/.test(walker.currentNode.data)&&!walker.currentNode.parentElement.closest('.debt,.positive,.negative,.question,textarea'))nodes.push(walker.currentNode)
+ for(const node of nodes){
+ const el=node.parentElement
+ if(el.matches('b,strong,td')&&/^[+−-]\d/.test(node.data.trim())){el.classList.add(node.data.trim().startsWith('+')?'positive':'negative');continue}
+ const frag=document.createDocumentFragment()
+ for(const part of node.data.split(/([+−-]\d+(?:,\d+)?(?: млн рублей| п\. п\.| %)?)/g)){if(/^[+−-]\d/.test(part)){let mark=document.createElement('span');mark.className=part.startsWith('+')?'positive':'negative';mark.textContent=part;frag.append(mark)}else frag.append(part)}
+ node.replaceWith(frag)
+ }
+}
+function render(){
+tab(0)
+let home=view==='home',lib=view==='library',standardView=view==='report'&&!state
+main.innerHTML=`<aside><div class="row brand"><span class="logo">${icon(8)}</span><div><b>Вектор</b><div class="muted">Группа компаний</div></div></div>${btn(icon(1)+'Новый диалог',`go('home')`,home?'on':'')}${btn(icon(2)+'Отчёты',`go('library')`,lib||view==='report'?'on':'')}<div class="history">${historyUI()}</div></aside><section class="${home?'home':''}">${memory?'<div class="warn">Локальное хранилище недоступно. История и отчёты сохранятся до перезагрузки.</div>':''}${home?`<div class="row accent">${icon(0)} AI-аналитика　 /　 ${period}</div><h1>Что хотите узнать о финансах группы?</h1>${input(true)}<small>Рекомендованные вопросы</small>${suggestions()}${statusBlock(false)}`:lib?library():standardView?reportHead()+quality()+standardTable()+'<p class="muted">Источник · Показатели компаний, стр. 3. ДЗ — дебиторская задолженность. * По «Агро» август.</p>'+btn('Продолжить анализ',`start(${[2,1,4,0][rid]})`,'blue hide'):result(state)}</section>`
+if(lib)listReports();if(state)tintGrowth(main.querySelector("section"))}
+
+function edit(){
+modal.innerHTML='<h2>Данные для сдачи</h2><label>ФИО<input maxlength="60"></label>'+row(btn('Отмена','modal.close()')+btn('Скачать готовый HTML','download()','blue'));$('#modal input').value=$('#author').textContent;modal.showModal()}
+function download(){panel.close();let a=$('#modal input');if(!a.value.trim()){a.required=true;a.value='';a.reportValidity();return;}$('#author').textContent=a.value.trim();modal.close();let copy=document.documentElement.cloneNode(true);copy.querySelectorAll('main,article.doc,dialog,#toast').forEach(el=>el.innerHTML='');let link=document.createElement('a');link.download='Vector-final.html';link.href=URL.createObjectURL(new Blob(['<!doctype html>'+copy.outerHTML],{type:'text/html'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+function docs(j){
+tab(j);$('.doc').innerHTML=j===1?`<h1>Описание для разработки</h1>
+<p>Финансовый директор получает проверяемый ответ за один диалог. Демо распознаёт пять тем локально. В продукте AI-модель определяет намерение и фильтры, аналитическая система возвращает значения, формулы, период и ссылки на строки источника.</p>
+${table(['Экран','Событие и результат'],[['Новый диалог','Подсказка или Enter запускает анализ. Shift + Enter переносит строку.'],['Ответ','Сначала вывод и показатели. Кнопка источника открывает панель справа. Выбор компании показывает её данные.'],['Отчёты','Название и тип фильтруют общий список типовых и сохранённых отчётов.'],['Просмотр','Пересчитать, распечатать или продолжить анализ в диалоге.']])}
+<h3>Обработка и расчёты</h3><p>Нормализовать текст, проверить контекст уточнения, затем найти тему по ключевым словам. При неизвестном запросе сохранить ответ и предложить пять вопросов. При смене состава пересчитать оба квартала, сохранить предыдущий ответ в истории.</p>
+<p>Суммировать строки выбранных компаний в млн рублей. Рост = (III − II) / II × 100 %. Нагрузка = налоги / выручка × 100 %. Изменение в п. п. = нагрузка III − нагрузка II. Относительный рост = (нагрузка III / нагрузка II − 1) × 100 % до округления. Корректировка вычитает погашение отсрочки только у «Прома» в III квартале. Просрочка = к уплате − в срок. Доля пеней = сумма компании / сумма группы. При нулевой базе показать «Нет базы».</p>
+<h3>Качество данных</h3><p>Пропуски не заполнять нулями. «Агро» включать за два месяца с пометкой, исключать из рейтинга и сопоставимой выборки. Для «Логистик» показывать давность. Отделять гипотезы о причинах от фактов.</p>
+<h3>Состояния и сохранение</h3><p>Пустой ввод блокирует отправку. При обработке показать статус. Без ввода используется предложенное название. Занятое имя блокирует сохранение. В localStorage хранить тему, вопрос, фильтр, цепочку уточнений, даты и название. При отказе перейти в память вкладки с предупреждением. При обновлении повторить расчёт на фиксированном наборе и изменить дату пересчёта.</p>
+<h3>Приёмка</h3><p>Офлайн открываются пять ответов и источники. Исключение «Агро» меняет график, таблицу и итог. Без отсрочки лидирует «Сервис». Сохранённое уточнение восстанавливается после перезагрузки при доступном хранилище. Печать содержит вывод и показатели.</p>`:
+`<h1>Обоснование решений</h1><h3>Как помочь директору принять решение?</h3>
+<p>Я бы предложила варианты действий и показала основания, возможный эффект и риски каждого.<br>При неполных данных категоричное указание может привести к убыткам или нарушению договора.<br>Например, перед ограничением отгрузок стоит проверить график оплаты и условия отсрочки.<br>Окончательное решение остаётся за финансовым директором.</p>
+<h3>Отклонённые варианты</h3><p>Статичный дашборд заставляет искать причины вручную и ограничивает вопросы.</p><p>Только текстовый AI-чат затрудняет сравнение показателей и проверку расчётов.</p><p>Категоричные указания опасны без полной картины финансов и условий договоров.</p>`}
+render()
+
+</script></html>
+
+
